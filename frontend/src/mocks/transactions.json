@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "id": 87,
+      "accountId": 2,
+      "type": "EXPENSE",
+      "amount": 42.5,
+      "category": "Groceries",
+      "date": "2026-12-01",
+      "description": "Kroger"
+    },
+    {
+      "id": 86,
+      "accountId": 1,
+      "type": "EXPENSE",
+      "amount": 28.4,
+      "category": "Dining",
+      "date": "2026-11-29",
+      "description": "Chipotle"
+    },
+    {
+      "id": 85,
+      "accountId": 2,
+      "type": "EXPENSE",
+      "amount": 64.15,
+      "category": "Transport",
+      "date": "2026-11-25",
+      "description": "Uber"
+    },
+    {
+      "id": 84,
+      "accountId": 2,
+      "type": "EXPENSE",
+      "amount": 118.9,
+      "category": "Groceries",
+      "date": "2026-11-20",
+      "description": "Aldi"
+    },
+    {
+      "id": 83,
+      "accountId": 1,
+      "type": "INCOME",
+      "amount": 640.0,
+      "category": "Paycheck",
+      "date": "2026-11-15",
+      "description": "Biweekly pay"
+    },
+    {
+      "id": 82,
+      "accountId": 2,
+      "type": "EXPENSE",
+      "amount": 52.3,
+      "category": "Dining",
+      "date": "2026-11-12",
+      "description": "Panera"
+    },
+    {
+      "id": 81,
+      "accountId": 1,
+      "type": "EXPENSE",
+      "amount": 1100.0,
+      "category": "Rent",
+      "date": "2026-11-01",
+      "description": "November rent"
+    },
+    {
+      "id": 80,
+      "accountId": 1,
+      "type": "INCOME",
+      "amount": 640.0,
+      "category": "Paycheck",
+      "date": "2026-11-01",
+      "description": "Biweekly pay"
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "totalItems": 8
+}

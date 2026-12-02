@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "nickname": "Everyday Debit",
+    "type": "DEBIT",
+    "lastFour": "1042",
+    "creditLimit": null
+  },
+  {
+    "id": 2,
+    "nickname": "Travel Credit",
+    "type": "CREDIT",
+    "lastFour": "4821",
+    "creditLimit": 5000.0
+  }
+]
