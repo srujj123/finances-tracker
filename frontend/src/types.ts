@@ -17,3 +17,15 @@ export interface Account {
   lastFour: string;
   creditLimit: number | null;
 }
+
+export interface CategoryTotal {
+  category: string;
+  total: number;
+}
+
+export interface Summary {
+  month: string;
+  totalIncome: number;
+  totalExpenses: number;
+  byCategory: CategoryTotal[];
+}
