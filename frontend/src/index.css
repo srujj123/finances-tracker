@@ -1,111 +1,201 @@
+/* Colors live in variables, so changing the look later means editing one place. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  color-scheme: light dark; /* lets built-in controls, like the month picker, match the theme */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #1a202c;
+  --muted: #4a5568;
+  --border: #d9dee7;
+  --control-border: #6b7280; /* stronger border so inputs are easy to see */
+  --accent: #1d4ed8;
+  --income: #0f6b3a;
+  --error-bg: #fde8e8;
+  --error-text: #8a1c1c;
+  --focus: #1d4ed8;
 }
 
+/* Dark mode: used automatically when the computer is set to dark. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --bg: #0f1420;
+    --surface: #182030;
+    --text: #e8edf5;
+    --muted: #aab4c5;
+    --border: #2c3850;
+    --control-border: #8a96ab;
+    --accent: #7aa2ff;
+    --income: #5fd28f;
+    --error-bg: #3a1a1f;
+    --error-text: #ffb4b4;
+    --focus: #9db9ff;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+* {
+  box-sizing: border-box; /* padding no longer makes elements wider than you set */
 }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+main {
+  max-width: 960px; /* keeps lines readable on wide screens */
+  margin: 0 auto;  /* centers the page */
+  padding: 24px 16px 48px;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  margin: 0 0 16px;
+  font-size: 1.75rem;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  margin: 0 0 12px;
+  font-size: 1.15rem;
 }
-p {
+
+/* The Month and Card controls sit side by side and wrap on small screens. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column; /* label above its control */
+  gap: 4px;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 40px; /* big enough to tap comfortably */
+}
+
+/* A clear outline when you navigate with the keyboard (WCAG: visible focus). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* White "card" panels for the summary and the table. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* Income and Expenses totals, side by side. */
+.totals {
+  display: flex;
+  gap: 32px;
+  margin: 0 0 16px;
+}
+
+.totals dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.totals dd {
   margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* digits are equal width, so numbers line up */
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
+/* The category list with bars. */
+.categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between; /* name on the left, amount on the right */
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  height: 8px;
+  margin-top: 4px;
+  background: var(--accent);
   border-radius: 4px;
-  color: var(--text-h);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* The table card scrolls sideways on narrow screens instead of breaking the page. */
+.table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  padding: 16px;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+th,
+td {
+  padding: 10px 16px;
+  text-align: left;
+  border-top: 1px solid var(--border);
+}
+
+th {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Every other row gets a light tint, which makes rows easier to follow. */
+tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--border) 25%, transparent);
+}
+
+.amount {
+  text-align: right; /* money lines up on the right */
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.income {
+  color: var(--income);
+  font-weight: 600;
+}
+
+.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
 }

@@ -30,37 +30,47 @@ export default function App() {
       .catch((e) => setError(e.message));
   }, [month, selectedAccountId]);
 
-  return (
+    return (
     <main>
       <h1>Finance Tracker</h1>
 
-      {error && <p role="alert">Something went wrong: {error}</p>}
+      {error && (
+        <p role="alert" className="error">
+          Something went wrong: {error}
+        </p>
+      )}
 
-      <label htmlFor="month-filter">Month</label>
-      <input
-        id="month-filter"
-        type="month"
-        value={month}
-        onChange={(e) => {
-          if (e.target.value) setMonth(e.target.value);
-        }}
-      />
+      <div className="filters">
+        <div className="field">
+          <label htmlFor="month-filter">Month</label>
+          <input
+            id="month-filter"
+            type="month"
+            value={month}
+            onChange={(e) => {
+              if (e.target.value) setMonth(e.target.value);
+            }}
+          />
+        </div>
 
-      <label htmlFor="card-filter">Card</label>
-      <select
-        id="card-filter"
-        value={selectedAccountId ?? ""}
-        onChange={(e) =>
-          setSelectedAccountId(e.target.value === "" ? null : Number(e.target.value))
-        }
-      >
-        <option value="">All cards</option>
-        {accounts.map((a) => (
-          <option key={a.id} value={a.id}>
-            {a.nickname} (ending {a.lastFour})
-          </option>
-        ))}
-      </select>
+        <div className="field">
+          <label htmlFor="card-filter">Card</label>
+          <select
+            id="card-filter"
+            value={selectedAccountId ?? ""}
+            onChange={(e) =>
+              setSelectedAccountId(e.target.value === "" ? null : Number(e.target.value))
+            }
+          >
+            <option value="">All cards</option>
+            {accounts.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.nickname} (ending {a.lastFour})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
       {summary && <MonthlySummary summary={summary} />}
       <TransactionTable transactions={transactions} accounts={accounts} />
